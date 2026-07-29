@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>APP RELEASE</title>
+    <item>
+      <title>Version 3.7</title>
+      <enclosure url="http://app.skapp666.one/assets/app/app-release.apk" sparkle:version="3.7" sparkle:os="android"/>
+    </item>
+    <item>
+      <title>Version 3.7</title>
+      <enclosure url="http://app.skapp666.one/assets/app/Payload.ipa" sparkle:version="3.7" sparkle:os="ios"/>
+    </item>
+  </channel>
+</rss>

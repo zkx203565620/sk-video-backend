@@ -1,0 +1,13 @@
+{
+  "name": "sk-video-backend",
+  "version": "1.0.0",
+  "description": "SK视频后端服务",
+  "main": "sk-api/server.js",
+  "scripts": {
+    "start": "sh start.sh",
+    "postinstall": "cd sk-api && npm install"
+  },
+  "dependencies": {
+    "mysql2": "^3.23.2"
+  }
+}

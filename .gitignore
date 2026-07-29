@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+sk-api/node_modules/
+sk-api/config_bak.yaml
