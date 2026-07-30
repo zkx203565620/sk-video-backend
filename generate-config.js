@@ -4,7 +4,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || '8000';
+const PORT = parseInt(process.env.PORT || '8000');
+const INTERNAL_PORT = PORT + 1; // 内部端口，让健康检查服务器占用 PORT，真实服务器占用 PORT+1
 const RAILWAY_PUBLIC_DOMAIN = process.env.RAILWAY_PUBLIC_DOMAIN || '';
 
 const DB_HOST = process.env.MYSQLHOST || '127.0.0.1';
@@ -13,7 +14,7 @@ const DB_USER = process.env.MYSQLUSER || 'sk';
 const DB_PASS = process.env.MYSQLPASSWORD || 'sk123456';
 const DB_NAME = process.env.MYSQLDATABASE || 'maccms';
 
-console.log(`[generate-config] PORT: ${PORT}, DB: ${DB_HOST}:${DB_PORT}/${DB_NAME}`);
+console.log(`[generate-config] PORT: ${PORT}, INTERNAL_PORT: ${INTERNAL_PORT}, DB: ${DB_HOST}:${DB_PORT}/${DB_NAME}`);
 
 const config = `---
   version: "202308231405"
@@ -30,7 +31,7 @@ const config = `---
       user_images: "https://img.tukuppt.com/png_preview/00/43/49/2eKYZVFchh.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/50/csXFUbemXk.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/54/x5FVxwNcHM.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/54/SjslOOBIFH.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/30/82/F5qOpsTIl8.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/02/90/75/dp7tEqnK73.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/47/55/W2vPHezTy3.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/02/90/73/neyVMg3gDV.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/05/54/o8gJtVf7FD.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/44/89/pFNUp85gYq.jpg!/fw/780"
     http: 
       hostname: "0.0.0.0"
-      port: ${PORT}
+      port: ${INTERNAL_PORT}
       static: 
         development: 
           /public: "server/public"
@@ -88,7 +89,7 @@ const config = `---
         key: ""
         url: "http://skapp.one/jx?url="
     json_config:
-      hostname: 'http://localhost:${PORT}'
+      hostname: 'http://localhost:${INTERNAL_PORT}'
       show: false
       key: 'key1|key2'
       redict301: ""
