@@ -53,8 +53,24 @@ healthServer.listen(PORT, () => {
     '--require', '/app/patch.js',
     '/app/sk-api/server.js'
   ], {
-    stdio: 'inherit',
+    stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, PORT: String(realPort) }
+  });
+  
+  // 捕获 stdout 并加上前缀
+  realServer.stdout.on('data', (data) => {
+    const lines = data.toString().split('\n').filter(l => l);
+    for (const line of lines) {
+      console.log(`[server] ${line}`);
+    }
+  });
+  
+  // 捕获 stderr 并加上前缀（错误信息在这里）
+  realServer.stderr.on('data', (data) => {
+    const lines = data.toString().split('\n').filter(l => l);
+    for (const line of lines) {
+      console.error(`[server:err] ${line}`);
+    }
   });
   
   realServer.on('error', (err) => {
