@@ -2,11 +2,13 @@
 # SK视频 - Railway 启动脚本
 # 从环境变量读取配置，生成 config.yaml，初始化数据库，启动服务
 
-set -e
-
 echo "========================================="
 echo "  SK视频后端 - Railway 启动"
 echo "========================================="
+
+# 获取 Railway 分配的端口
+RAILWAY_PORT="${PORT:-8000}"
+echo "[配置] Railway PORT: $RAILWAY_PORT"
 
 # 如果 Railway 提供了 MySQL 环境变量，则使用它们
 if [ -n "$MYSQLHOST" ]; then
@@ -17,7 +19,7 @@ if [ -n "$MYSQLHOST" ]; then
     DB_PASS="${MYSQLPASSWORD}"
     DB_NAME="${MYSQLDATABASE:-railway}"
 else
-    echo "[配置] 使用 config.yaml 默认配置"
+    echo "[配置] 使用默认 MySQL 配置"
     DB_HOST="127.0.0.1"
     DB_PORT="3306"
     DB_USER="sk"
@@ -30,7 +32,7 @@ echo "  - 数据库端口: $DB_PORT"
 echo "  - 数据库名称: $DB_NAME"
 
 # 生成 config.yaml
-cat > sk-api/config.yaml << YAML
+cat > /app/sk-api/config.yaml << YAML
 ---
   version: "202308231405"
   server: 
@@ -46,7 +48,7 @@ cat > sk-api/config.yaml << YAML
       user_images: "https://img.tukuppt.com/png_preview/00/43/49/2eKYZVFchh.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/50/csXFUbemXk.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/54/x5FVxwNcHM.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/43/54/SjslOOBIFH.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/30/82/F5qOpsTIl8.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/02/90/75/dp7tEqnK73.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/47/55/W2vPHezTy3.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/02/90/73/neyVMg3gDV.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/05/54/o8gJtVf7FD.jpg!/fw/780\\nhttps://img.tukuppt.com/png_preview/00/44/89/pFNUp85gYq.jpg!/fw/780"
     http: 
       hostname: "0.0.0.0"
-      port: \$PORT
+      port: $RAILWAY_PORT
       static: 
         development: 
           /public: "server/public"
@@ -104,7 +106,7 @@ cat > sk-api/config.yaml << YAML
         key: ""
         url: "http://skapp.one/jx?url="
     json_config:
-      hostname: 'http://localhost:\$PORT'
+      hostname: 'http://localhost:$RAILWAY_PORT'
       show: false
       key: 'key1|key2'
       redict301: ""
@@ -407,27 +409,31 @@ YAML
 
 echo "[配置] config.yaml 已生成"
 
-# 初始化数据库（如果表不存在）
-echo "[数据库] 检查并初始化数据库..."
-node /app/init-db.js || echo "[数据库] 初始化提示"
-
 # 更新 patch.js 中的 SK_BASE 为当前服务器地址
-RAILWAY_URL="${RAILWAY_PUBLIC_DOMAIN:-localhost}"
 if [ -n "$RAILWAY_PUBLIC_DOMAIN" ]; then
     echo "[配置] 检测到 Railway 域名: $RAILWAY_PUBLIC_DOMAIN"
-    # 使用 node 来更新 patch.js
     node -e "
     const fs = require('fs');
-    let patch = fs.readFileSync('/app/patch.js', 'utf8');
-    patch = patch.replace(/SK_BASE\s*=\s*'[^']*'/, \"SK_BASE = 'https://$RAILWAY_PUBLIC_DOMAIN'\");
-    fs.writeFileSync('/app/patch.js', patch);
-    console.log('[patch.js] 已更新 SK_BASE');
+    try {
+      let patch = fs.readFileSync('/app/patch.js', 'utf8');
+      patch = patch.replace(/SK_BASE\s*=\s*'[^']*'/, \"SK_BASE = 'https://$RAILWAY_PUBLIC_DOMAIN'\");
+      fs.writeFileSync('/app/patch.js', patch);
+      console.log('[patch.js] 已更新 SK_BASE');
+    } catch(e) {
+      console.log('[patch.js] 更新失败:', e.message);
+    }
     "
 fi
 
-echo "[启动] 启动服务..."
-echo "  PORT: $PORT"
-echo "  node --require /app/patch.js /app/sk-api/server.js"
+# 初始化数据库（后台运行，不阻塞启动）
+echo "[数据库] 后台初始化数据库..."
+node /app/init-db.js &
+echo "[数据库] 初始化任务已提交后台"
 
-# 启动服务
-exec node --require /app/patch.js /app/sk-api/server.js
+# 启动服务（通过 wrapper，确保健康检查通过）
+echo "[启动] 启动 SK 视频后端服务 (通过 wrapper)..."
+echo "  PORT: $RAILWAY_PORT"
+echo "  node /app/wrapper.js"
+echo "========================================="
+
+exec node /app/wrapper.js
