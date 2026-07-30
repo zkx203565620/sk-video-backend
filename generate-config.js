@@ -394,6 +394,11 @@ const configPath = path.join(__dirname, 'sk-api', 'config.yaml');
 fs.writeFileSync(configPath, config);
 console.log(`[generate-config] config.yaml 已生成: ${configPath}`);
 
+// 同时生成 config_bak.yaml（app 启动时需要）
+const bakPath = path.join(__dirname, 'sk-api', 'config_bak.yaml');
+fs.writeFileSync(bakPath, config);
+console.log(`[generate-config] config_bak.yaml 已生成: ${bakPath}`);
+
 // 更新 patch.js 中的 SK_BASE
 if (RAILWAY_PUBLIC_DOMAIN) {
   const patchPath = path.join(__dirname, 'patch.js');

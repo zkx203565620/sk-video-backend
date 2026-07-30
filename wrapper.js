@@ -50,6 +50,7 @@ healthServer.listen(PORT, () => {
   console.log(`[wrapper] 启动真实服务 (内部端口 ${realPort})...`);
   
   const realServer = spawn('node', [
+    '--require', '/app/fix-navigator.js',
     '--require', '/app/patch.js',
     '/app/sk-api/server.js'
   ], {

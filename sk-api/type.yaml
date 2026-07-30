@@ -1,0 +1,314 @@
+      type_show: true # 分类显示与隐藏，可设置值：true/false  温馨提示：不要开太多版块
+      type_config: # 说明：具体分类配置，下面id前面的-代表其中一项，默认一共4项，注意：所有操作只能修改冒号右侧的值，不可修改冒号左侧的值
+        - id: 1 # 与cms后台分类设置的父id值相对应，比如父ID是1就填写1，以下操作都是针对id是1的父分类设置的！！直到遇到第二条- id: 2
+          swiper: #说明：分类下轮播图设置，如果没有找到相应的数据，则APP端轮播图隐藏
+            swiper_bili: '16/7' #轮播图宽高比，注意这是一个比例，不可填写小数，前面填写宽，后面填高，比如：'16/9'   '16/7'   '18/9'等等
+            swiper_time: 6000 #轮播图一项的停留时间，6000代表6秒
+            swiper_number: 4 #轮播图展示个数
+            swiper_vod_level: 9 # 轮播图读取的推荐值，注意：所有轮播图都是读取的视频海报图的内容
+          one: # 说明：分类中第一项设置，一个分类下有6项（one,two,three,four,five,six），不可随意删除或添加！！
+            show: true # 是否显示此项，可设置值：true/false
+            ids: "id-1" # 支持三种模式，'id-1,2'或'ids-1000,1001'或'text-动作-23,24'，===解释===》  id-1,2表示从分类父ID是1和2中查找数据，ids-1000,1001表示从视频的vod_id是1000和1001中获取数据，text-动作-23,24表示从分类id是23,24中查找扩展分类是动作的视频
+            title: "人气热门" # 标题，可为空
+            type: "grid" # 支持两种模式，grid或scroll，grid类似与网格，scroll可左右滑动
+            order_by: "vod_hits" # 排序规则，vod_time,vod_hits等等，如果填写空，则随机获取
+            pic_source: "ys" # 图片来源，可填写ys或hb或sl，ys代表原始图，hb代表海报图，sl代表缩略图
+            number: 6 # 展示的个数
+            line_number: 3 # 如果type填写了grid，则此条生效，表示一行展示几条数据
+            bili: "73/100" # 如果type填写了grid，则此条生效，表示图片的宽高比，和轮播图的宽高比类似
+            show_sub_title: false # 是否显示副标题，可设置值：true/false
+            year_range: "2021-2022" # 查询的年份区间，比如"2018-2022"
+          two:
+            show: true
+            ids: "id-1"
+            title: "最近更新"
+            type: "scroll"
+            order_by: "vod_time"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          three:
+            show: true
+            ids: "text-动作-1"
+            title: "动作片"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          four:
+            show: true
+            ids: "text-科幻-1"
+            title: "科幻片"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          five:
+            show: true
+            ids: "id-1"
+            title: "豆瓣高分"
+            type: "scroll"
+            order_by: "vod_douban_score"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          six:
+            show: true
+            ids: "id-1"
+            title: "猜你喜欢"
+            type: "grid"
+            order_by: "vod_level"
+            pic_source: "ys"
+            number: 10
+            line_number: 2
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+        - id: 2
+          swiper:
+            swiper_bili: '16/7'
+            swiper_time: 6000
+            swiper_number: 4
+            swiper_vod_level: 9
+          one:
+            show: true
+            ids: "id-2"
+            title: ""
+            type: "grid"
+            order_by: "vod_hits"
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          two:
+            show: true
+            ids: "id-2"
+            title: "最近更新"
+            type: "scroll"
+            order_by: "vod_time"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          three:
+            show: true
+            ids: "text-古装-2"
+            title: "古装剧"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          four:
+            show: true
+            ids: "text-喜剧-2"
+            title: "喜剧推荐"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          five:
+            show: true
+            ids: "id-2"
+            title: "豆瓣高分"
+            type: "scroll"
+            order_by: "vod_douban_score"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          six:
+            show: true
+            ids: "id-2"
+            title: "猜你喜欢"
+            type: "grid"
+            order_by: "vod_level"
+            pic_source: "ys"
+            number: 10
+            line_number: 2
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+        - id: 3
+          swiper:
+            swiper_bili: '16/7'
+            swiper_time: 6000
+            swiper_number: 4
+            swiper_vod_level: 9
+          one:
+            show: true
+            ids: "id-3"
+            title: ""
+            type: "grid"
+            order_by: "vod_hits"
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          two:
+            show: true
+            ids: "id-3"
+            title: "最近更新"
+            type: "scroll"
+            order_by: "vod_time"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          three:
+            show: true
+            ids: "text-选秀-3"
+            title: "选秀"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          four:
+            show: true
+            ids: "text-喜剧-3"
+            title: "音乐"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          five:
+            show: true
+            ids: "text-旅游-3"
+            title: "旅游"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          six:
+            show: true
+            ids: "id-3"
+            title: "猜你喜欢"
+            type: "grid"
+            order_by: "vod_level"
+            pic_source: "ys"
+            number: 10
+            line_number: 2
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+        - id: 4
+          swiper:
+            swiper_bili: '16/7'
+            swiper_time: 6000
+            swiper_number: 4
+            swiper_vod_level: 9
+          one:
+            show: true
+            ids: "id-4"
+            title: "人气热门"
+            type: "grid"
+            order_by: "vod_hits"
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          two:
+            show: true
+            ids: "id-4"
+            title: "最近更新"
+            type: "scroll"
+            order_by: "vod_time"
+            pic_source: "ys"
+            number: 10
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          three:
+            show: true
+            ids: "text-热血-4"
+            title: "热血"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          four:
+            show: true
+            ids: "text-推理-4"
+            title: "推理"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          five:
+            show: true
+            ids: "text-校园-4"
+            title: "校园"
+            type: "grid"
+            order_by: ""
+            pic_source: "ys"
+            number: 6
+            line_number: 3
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
+          six:
+            show: true
+            ids: "id-4"
+            title: "猜你喜欢"
+            type: "grid"
+            order_by: "vod_level"
+            pic_source: "ys"
+            number: 10
+            line_number: 2
+            bili: "73/100"
+            show_sub_title: false
+            year_range: "2021-2022"
